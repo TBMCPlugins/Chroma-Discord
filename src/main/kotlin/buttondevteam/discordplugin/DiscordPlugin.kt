@@ -115,7 +115,7 @@ class DiscordPlugin : ButtonPlugin() {
                 }
             }
             val cb = DiscordClientBuilder.create(token).build().gateway()
-            cb.setEnabledIntents(IntentSet.nonPrivileged().or(IntentSet.of(Intent.MESSAGE_CONTENT)))
+            cb.setEnabledIntents(IntentSet.nonPrivileged().or(IntentSet.of(Intent.MESSAGE_CONTENT, Intent.GUILD_PRESENCES)))
             cb.setInitialPresence({ si -> ClientPresence.doNotDisturb(ClientActivity.playing("booting")) })
             cb.login().doOnError({ t ->
                 fun foo(t: Throwable): Unit {

@@ -8,7 +8,6 @@ import buttondevteam.discordplugin.util.DPState
 import buttondevteam.lib.ScheduledServerRestartEvent
 import buttondevteam.lib.player.TBMCPlayerGetInfoEvent
 import discord4j.common.util.Snowflake
-import kotlinx.coroutines.reactive.awaitFirst
 import kotlinx.coroutines.reactive.awaitFirstOrNull
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
@@ -33,10 +32,10 @@ class MCListener : Listener {
         val dp = e.player?.getAs(DiscordUser::class.java)
         val user = dp?.getDiscordUser() ?: return
         e.addInfo("Discord tag: " + user.username)
-        val member = user.asMember(DiscordPlugin.plugin.mainServer.id).awaitFirst()
-        val presence = member.presence.awaitFirst()
-        e.addInfo(presence.status.toString())
-        val activity = presence.activity.getOrNull()
+        val member = user.asMember(DiscordPlugin.plugin.mainServer.id).awaitFirstOrNull()
+        val presence = member?.presence?.awaitFirstOrNull()
+        presence?.let { e.addInfo(it.status.toString()) }
+        val activity = presence?.activity?.getOrNull()
         if (activity != null) {
             e.addInfo("${activity.type}: ${activity.name}")
         }

@@ -7,6 +7,7 @@ import buttondevteam.lib.player.UserClass
 import discord4j.common.util.Snowflake
 import discord4j.core.`object`.entity.User
 import kotlinx.coroutines.reactive.awaitFirst
+import net.kyori.adventure.text.TextComponent
 
 @UserClass(foldername = "discord")
 class DiscordUser : ChromaGamerBase() {
@@ -28,9 +29,13 @@ class DiscordUser : ChromaGamerBase() {
 
     override fun checkChannelInGroup(group: String?): Channel.RecipientTestResult = TODO()
 
-    override fun sendMessage(message: String): Unit = TODO() // TODO: Somehow check which message is this a response to
+    override fun sendMessage(message: String): Unit = TODO("Somehow check which message is this a response to")
 
-    override fun sendMessage(message: Array<String>): Unit = TODO()
+    override fun sendMessage(message: Array<String>): Unit = TODO("Somehow check which message is this a response to")
+
+    override fun sendMessage(message: TextComponent) {
+        TODO("Somehow check which message is this a response to")
+    }
 
     override var name: String = "Discord user"
 }
