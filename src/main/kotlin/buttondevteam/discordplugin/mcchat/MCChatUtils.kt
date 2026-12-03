@@ -5,7 +5,6 @@ import buttondevteam.core.MainPlugin
 import buttondevteam.core.component.channel.Channel
 import buttondevteam.discordplugin.ChannelconBroadcast
 import buttondevteam.discordplugin.DPUtils
-import buttondevteam.discordplugin.DiscordPlugin
 import buttondevteam.discordplugin.mcchat.sender.DiscordSender
 import buttondevteam.discordplugin.mcchat.sender.DiscordSenderBase
 import buttondevteam.lib.ChromaUtils.asString
@@ -112,11 +111,11 @@ object MCChatUtils {
 
     fun <T : DiscordSenderBase> getSenderFrom(
         senders: ConcurrentHashMap<String, ConcurrentHashMap<Snowflake, T>>,
-        channel: Snowflake,
+        channel: MessageChannel,
         user: User
     ): T? {
         val mapOpt = senders[user.id.asString()]
-        return mapOpt?.get(channel)
+        return mapOpt?.get(channel.id)
     }
 
     fun <T : DiscordSenderBase> removeSenderFrom(
@@ -198,11 +197,11 @@ object MCChatUtils {
     /**
      * This method will find the best sender to use: if the player is online, use that, if not but connected then use that etc.
      */
-    internal fun getSender(channel: Snowflake, author: User): DiscordSenderBase {
+    internal fun getSender(channel: MessageChannel, author: User): DiscordSenderBase {
         return getSenderFrom(UnconnectedSenders, channel, author) ?: addSenderTo(
             UnconnectedSenders,
             author,
-            DiscordSender(author, DiscordPlugin.dc.getChannelById(channel).block() as MessageChannel)
+            DiscordSender(author, channel)
         )
     }
 

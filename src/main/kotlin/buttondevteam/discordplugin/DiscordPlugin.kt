@@ -32,7 +32,6 @@ import discord4j.core.`object`.presence.ClientActivity
 import discord4j.core.`object`.presence.ClientPresence
 import discord4j.gateway.intent.Intent
 import discord4j.gateway.intent.IntentSet
-import kotlinx.coroutines.reactive.awaitFirst
 import kotlinx.coroutines.reactive.awaitFirstOrNull
 import org.bukkit.configuration.file.YamlConfiguration
 import java.io.File
@@ -156,7 +155,6 @@ class DiscordPlugin : ButtonPlugin() {
                     dc.applicationInfo.awaitFirstOrNull()?.let { info ->
                         logger.severe("Click here: https://discordapp.com/oauth2/authorize?client_id=${info.id.asString()}&scope=bot&permissions=268509264")
                     }
-                    dc.applicationInfo.subscribe({ info ->  })
                     saveConfig() //Put default there
                     return //We should have all guilds by now, no need to retry
                 }
@@ -191,13 +189,11 @@ class DiscordPlugin : ButtonPlugin() {
             Component.registerComponent(this, GameRoleModule()) //Needs the mainServer to be set
             Component.registerComponent(this, FunModule())
             MCChatUtils.updatePlayerList() //The MCChatModule is tested to be enabled
-            val applicationId = dc.restClient.applicationId.awaitFirst()
-            val guildId = mainServer.id.asLong()
-            manager.registerCommand(VersionCommand(), applicationId, guildId)
-            manager.registerCommand(UserinfoCommand(), applicationId, guildId)
-            manager.registerCommand(HelpCommand(), applicationId, guildId)
-            manager.registerCommand(DebugCommand(), applicationId, guildId)
-            manager.registerCommand(ConnectCommand(), applicationId, guildId)
+            manager.registerCommand(VersionCommand())
+            manager.registerCommand(UserinfoCommand())
+            manager.registerCommand(HelpCommand())
+            manager.registerCommand(DebugCommand())
+            manager.registerCommand(ConnectCommand())
             TBMCCoreAPI.SendUnsentExceptions()
             TBMCCoreAPI.SendUnsentDebugMessages()
             // TODO: Removed log watcher (responsible for detecting restarts)

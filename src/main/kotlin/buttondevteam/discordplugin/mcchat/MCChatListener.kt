@@ -169,7 +169,7 @@ class MCChatListener(val module: MinecraftChatModule) : Listener {
     private suspend fun processDiscordToMC(sender: User, message: Message) {
         var dmessage: String = message.content
         try {
-            val dsender: DiscordSenderBase = MCChatUtils.getSender(message.channelId, sender)
+            val dsender: DiscordSenderBase = MCChatUtils.getSender(message.channel.awaitFirst(), sender)
             val user: DiscordUser = dsender.getChromaUser()
             user.name = dsender.name // TODO: Simplify this API and set name asynchronously somehow
 

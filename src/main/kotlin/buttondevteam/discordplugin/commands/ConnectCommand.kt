@@ -28,7 +28,6 @@ class ConnectCommand : ICommand2DC() {
     @Command2.Subcommand
     fun def(sender: Command2DCSender, Minecraftname: String): Boolean {
         val author = sender.event.interaction.user
-        println("Author is " + author.username)
         if (WaitingToConnect.inverse().containsKey(author.id.asString())) {
             sender.event.reply("Replacing " + WaitingToConnect.inverse()[author.id.asString()] + " with " + Minecraftname)
                 .subscribe()
